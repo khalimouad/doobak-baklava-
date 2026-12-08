@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+:root {
+  --bg-linen: #fbf6ee;
+  --bg-parchment: #f4ebdd;
+  --bg-cream: #efe3d0;
+  --bg-espresso: #1b1410;
+  --bg-espresso-soft: #261d17;
+  --ink-primary: #1e1712;
+  --ink-secondary: #4a3b30;
+  --ink-muted: #7a6759;
+  --honey-gold: #c88a2e;
+  --honey-deep: #a86d18;
+  --honey-light: #e5b55c;
+  --pistachio-deep: #4b6b3c;
+  --pistachio-fresh: #759457;
+  --pistachio-wash: #e6ede0;
+  --border-warm: #dfd2be;
+  --border-dark: rgba(251, 246, 238, 0.14);
+}
+
+@theme inline {
+  --color-linen: var(--bg-linen);
+  --color-parchment: var(--bg-parchment);
+  --color-cream: var(--bg-cream);
+  --color-espresso: var(--bg-espresso);
+  --color-ink: var(--ink-primary);
+  --color-walnut: var(--ink-secondary);
+  --color-stone: var(--ink-muted);
+  --color-honey: var(--honey-gold);
+  --color-honey-deep: var(--honey-deep);
+  --color-honey-light: var(--honey-light);
+  --color-pistachio: var(--pistachio-deep);
+  --color-pistachio-fresh: var(--pistachio-fresh);
+  --color-pistachio-wash: var(--pistachio-wash);
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: auto;
+  background-color: var(--bg-linen);
+  color: var(--ink-primary);
+}
+
+/* CRITICAL: Use overflow-x: clip rather than overflow-x: hidden so position: sticky stages work reliably */
+body {
+  background-color: var(--bg-linen);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+::selection {
+  background-color: rgba(200, 138, 46, 0.22);
+  color: var(--ink-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
