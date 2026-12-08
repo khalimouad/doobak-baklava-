@@ -129,21 +129,25 @@ export function OrderDrawer() {
               ) : (
                 <div className="space-y-4">
                   {/* Fulfillment Toggle */}
-                  <div className="grid grid-cols-2 gap-2 rounded-full border border-[#D4A847]/24 bg-[#0E1B33] p-1">
-                    {(["Delivery", "Boutique Pickup"] as const).map((mode) => (
-                      <button
-                        key={mode}
-                        type="button"
-                        onClick={() => setFulfillment(mode)}
-                        className={`rounded-full py-2 text-xs font-semibold transition-all ${
-                          fulfillment === mode
-                            ? "bg-gradient-to-r from-[#F3D58D] to-[#C89432] text-[#060D1A] shadow-xs"
-                            : "text-[#C7C0B3] hover:text-[#F6F0E4]"
-                        }`}
-                      >
-                        {mode}
-                      </button>
-                    ))}
+                  <div className="grid grid-cols-2 gap-1.5 rounded-xl border border-[#D4A847]/24 bg-[#050C18] p-1">
+                    {(["Delivery", "Boutique Pickup"] as const).map((mode) => {
+                      const isActive = fulfillment === mode;
+                      return (
+                        <button
+                          key={mode}
+                          type="button"
+                          aria-pressed={isActive}
+                          onClick={() => setFulfillment(mode)}
+                          className={`rounded-lg py-2 text-xs font-semibold transition-all ${
+                            isActive
+                              ? "tab-gold-active"
+                              : "border border-transparent text-[#9AA6BD] hover:text-[#F6F0E4]"
+                          }`}
+                        >
+                          {mode}
+                        </button>
+                      );
+                    })}
                   </div>
 
                   {items.map(({ product, quantity }) => (

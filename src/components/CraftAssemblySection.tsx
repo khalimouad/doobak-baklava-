@@ -119,6 +119,16 @@ export function CraftAssemblySection() {
   const cardTopY = useTransform(smoothProgress, [0, 0.75], [-26, 0]);
   const cardBottomY = useTransform(smoothProgress, [0, 0.75], [26, 0]);
 
+  const jumpToPhase = (idx: number) => {
+    const el = assemblyRef.current;
+    if (!el) return;
+    const sectionTop = el.getBoundingClientRect().top + window.scrollY;
+    const scrollable = Math.max(0, el.offsetHeight - window.innerHeight);
+    const targets = [0.05, 0.38, 0.62, 0.92];
+    const targetY = sectionTop + scrollable * (targets[idx] ?? 0);
+    window.scrollTo({ top: targetY, behavior: "smooth" });
+  };
+
   if (prefersReducedMotion) {
     return (
       <section
@@ -230,22 +240,25 @@ export function CraftAssemblySection() {
           </div>
 
           <div
+            role="tablist"
             aria-label="Assembly sequence progress"
-            className="flex flex-wrap items-center gap-2 sm:gap-3"
+            className="inline-flex flex-wrap items-center gap-1.5 rounded-xl border border-[#D4A847]/22 bg-[#081224]/90 p-1"
           >
             {PHASES.map((phase, idx) => {
               const isActive = activePhase === idx;
               return (
-                <span
+                <button
                   key={phase.label}
-                  className={`rounded-full border px-3 py-1 text-[11px] font-semibold tracking-wider uppercase transition-all duration-300 ${
-                    isActive
-                      ? "border-[#F3D58D]/70 bg-gradient-to-r from-[#F3D58D] to-[#C89432] text-[#060D1A] shadow-[0_0_20px_rgba(212,168,71,0.32)]"
-                      : "border-[#D4A847]/22 bg-[#101E38]/80 text-[#9BA6BA]"
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => jumpToPhase(idx)}
+                  className={`rounded-lg px-3 py-1.5 text-[11px] font-semibold tracking-wider uppercase transition-all duration-300 ${
+                    isActive ? "tab-gold-active" : "tab-gold-idle"
                   }`}
                 >
                   {phase.label}
-                </span>
+                </button>
               );
             })}
           </div>
@@ -618,7 +631,7 @@ export function CraftAssemblySection() {
             <div className="h-[2px] flex-1 overflow-hidden rounded-full bg-[#1B2D4E]">
               <motion.div
                 style={{ scaleX: smoothProgress, transformOrigin: "left" }}
-                className="h-full w-full bg-gradient-to-r from-[#9E7322] via-[#F3D58D] to-[#D4A847] shadow-[0_0_12px_rgba(243,213,141,0.55)]"
+                className="h-full w-full bg-[#D4A847] bg-[linear-gradient(90deg,#9E7322_0%,#F3D58D_55%,#D4A847_100%)] shadow-[0_0_12px_rgba(243,213,141,0.55)]"
               />
             </div>
           </div>

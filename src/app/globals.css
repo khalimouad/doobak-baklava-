@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: dark;
   --bg-navy-deep: #060d1a;
   --bg-navy-surface: #0b162b;
   --bg-navy-card: #101e38;
@@ -37,6 +38,7 @@
 }
 
 html {
+  color-scheme: dark;
   scroll-behavior: auto;
   background-color: var(--bg-navy-deep);
   color: var(--ink-ivory);
@@ -76,7 +78,8 @@ body {
 .btn-gold-foil {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #f6dc97 0%, #d9a74a 48%, #b58326 100%);
+  background-color: #c89432;
+  background: linear-gradient(135deg, #ecc973 0%, #cf9b3a 50%, #a8751d 100%);
   color: #060d1a;
   box-shadow:
     inset 0 1px 0 rgba(255, 249, 230, 0.65),
@@ -112,6 +115,32 @@ body {
 
 .btn-gold-foil:hover::after {
   transform: translateX(360%) skewX(-18deg);
+}
+
+.tab-gold-active {
+  background-color: #162b50;
+  background-image: linear-gradient(180deg, #1e3764 0%, #122343 100%);
+  border: 1px solid rgba(243, 213, 141, 0.85);
+  color: #f3d58d;
+  box-shadow:
+    inset 0 1px 0 rgba(243, 213, 141, 0.45),
+    0 0 22px -4px rgba(212, 168, 71, 0.34);
+}
+
+.tab-gold-idle {
+  background-color: rgba(11, 23, 44, 0.55);
+  border: 1px solid rgba(212, 168, 71, 0.16);
+  color: #b9c2d3;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.tab-gold-idle:hover {
+  border-color: rgba(243, 213, 141, 0.48);
+  background-color: rgba(20, 38, 71, 0.72);
+  color: #f6f0e4;
 }
 
 .navy-gold-card {

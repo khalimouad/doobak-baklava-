@@ -241,21 +241,26 @@ export function InquirySection() {
                     <span className="block text-xs font-semibold tracking-wider text-[#C7C0B3] uppercase">
                       Inquiry Type
                     </span>
-                    <div className="mt-2 flex flex-wrap gap-2">
+                    <div className="mt-2 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap">
                       {OCCASION_TYPES.map((type) => {
                         const active = occasion === type;
                         return (
                           <button
                             key={type}
                             type="button"
+                            aria-pressed={active}
                             onClick={() => setOccasion(type)}
-                            className={`rounded-full border px-4 py-2 text-xs font-medium transition-all ${
-                              active
-                                ? "border-[#F3D58D]/70 bg-gradient-to-r from-[#F3D58D] to-[#C89432] font-semibold text-[#060D1A] shadow-[0_4px_16px_rgba(212,168,71,0.28)]"
-                                : "border-[#D4A847]/24 bg-[#0A162C] text-[#C7C0B3] hover:border-[#F3D58D]/55 hover:text-[#F6F0E4]"
+                            className={`inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-xs font-semibold transition-all ${
+                              active ? "tab-gold-active" : "tab-gold-idle"
                             }`}
                           >
-                            {type}
+                            {active && (
+                              <span
+                                aria-hidden="true"
+                                className="h-1.5 w-1.5 shrink-0 rotate-45 bg-[#F3D58D] shadow-[0_0_8px_rgba(243,213,141,0.85)]"
+                              />
+                            )}
+                            <span>{type}</span>
                           </button>
                         );
                       })}
