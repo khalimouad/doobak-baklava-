@@ -43,9 +43,9 @@ export function HeroShowcase() {
   // Primary oversized baklava platter: horizontal/diagonal slide, rotation, and scale
   const platterX = useTransform(
     smoothProgress,
-    [0, 0.45, 0.88, 1],
+    [0, 0.36, 0.72, 1],
     isDesktop
-      ? ["19vw", "2vw", "-23vw", "-23vw"]
+      ? ["19vw", "-4vw", "-23vw", "-23vw"]
       : ["6vw", "-6vw", "-10vw", "-10vw"]
   );
   const platterY = useTransform(
@@ -69,9 +69,9 @@ export function HeroShowcase() {
   // Ground shadow offsets subtly below platter for physical depth
   const shadowX = useTransform(
     smoothProgress,
-    [0, 0.45, 0.88, 1],
+    [0, 0.36, 0.72, 1],
     isDesktop
-      ? ["20vw", "3vw", "-22vw", "-22vw"]
+      ? ["20vw", "-3vw", "-22vw", "-22vw"]
       : ["6vw", "-5vw", "-9vw", "-9vw"]
   );
   const shadowScaleX = useTransform(smoothProgress, [0, 0.5, 1], [0.9, 1.08, 0.96]);
@@ -95,10 +95,10 @@ export function HeroShowcase() {
     v > 0.34 ? "none" : "auto"
   );
 
-  const stageTwoOpacity = useTransform(smoothProgress, [0.36, 0.58, 0.95], [0, 1, 1]);
-  const stageTwoY = useTransform(smoothProgress, [0.36, 0.62], [52, 0]);
+  const stageTwoOpacity = useTransform(smoothProgress, [0.48, 0.68, 0.95], [0, 1, 1]);
+  const stageTwoY = useTransform(smoothProgress, [0.48, 0.7], [48, 0]);
   const stageTwoPointer = useTransform(smoothProgress, (v) =>
-    v < 0.42 ? "none" : "auto"
+    v < 0.52 ? "none" : "auto"
   );
   const cueOpacity = useTransform(smoothProgress, [0, 0.14], [1, 0]);
   const pistachioOpacity = useTransform(smoothProgress, [0, 0.22, 0.38], [0.9, 0.5, 0]);
@@ -107,18 +107,29 @@ export function HeroShowcase() {
     return (
       <section
         id="hero"
-        className="paper-grain relative bg-[#FBF6EE] pt-28 pb-20 lg:pt-36 lg:pb-28"
+        className="navy-grain relative overflow-hidden bg-[#060D1A] pt-28 pb-20 lg:pt-36 lg:pb-28"
       >
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_72%_38%,rgba(212,168,71,0.22)_0%,rgba(22,52,102,0.28)_38%,transparent_72%),radial-gradient(ellipse_at_18%_22%,rgba(22,56,112,0.34)_0%,transparent_58%)]"
+        />
+
+        <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <p className="text-xs font-semibold tracking-[0.26em] text-[#A86D18] uppercase">
-                Artisan Persian Patisserie · Dubai · Since {BRAND_INFO.foundedYear}
-              </p>
-              <h1 className="font-display text-balance mt-5 text-[clamp(3.1rem,6.5vw,5.8rem)] leading-[0.95] font-medium tracking-[-0.025em] text-[#1E1712]">
-                Forty Layers of Golden Persian Craft.
+              <div className="flex items-center gap-3">
+                <span className="h-px w-8 bg-[#D4A847]/70" aria-hidden="true" />
+                <p className="text-xs font-semibold tracking-[0.26em] text-[#E8C46D] uppercase">
+                  Artisan Persian Patisserie · Dubai · Since {BRAND_INFO.foundedYear}
+                </p>
+              </div>
+              <h1 className="font-display text-balance mt-5 text-[clamp(3.1rem,6.5vw,5.8rem)] leading-[0.95] font-medium tracking-[-0.025em] text-[#F6F0E4]">
+                Forty Layers of Golden{" "}
+                <span className="gold-text-glow italic text-[#F3D58D]">
+                  Persian Craft.
+                </span>
               </h1>
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-[#4A3B30] sm:text-lg">
+              <p className="mt-6 max-w-xl text-base leading-relaxed text-[#C7C0B3] sm:text-lg">
                 Hand-stretched phyllo, toasted emerald Iranian pistachios, and
                 warm saffron-rose syrup—baked fresh before dawn in Dubai for
                 everyday rituals and unforgettable gifting.
@@ -126,39 +137,43 @@ export function HeroShowcase() {
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <a
                   href="#collection"
-                  className="inline-flex items-center gap-2.5 rounded-full bg-[#1E1712] px-7 py-3.5 text-sm font-semibold tracking-wide text-[#FBF6EE] transition-colors hover:bg-[#31241B]"
+                  className="btn-gold-foil inline-flex items-center gap-2.5 rounded-full border border-[#F3D58D]/50 px-7 py-3.5 text-sm font-semibold tracking-wide text-[#060D1A]"
                 >
                   <span>Explore Collection</span>
-                  <ArrowRight className="h-4 w-4 text-[#E5B55C]" />
+                  <ArrowRight className="h-4 w-4 text-[#060D1A]" />
                 </a>
                 <a
                   href="#craft-assembly"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#C88A2E]/45 bg-[#F4EBDD] px-6 py-3.5 text-sm font-semibold text-[#1E1712] transition-colors hover:border-[#A86D18]"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#D4A847]/40 bg-[#101E38]/75 px-6 py-3.5 text-sm font-semibold text-[#F6F0E4] transition-colors hover:border-[#F3D58D] hover:bg-[#162849]"
                 >
                   <span>Explore the Craft</span>
-                  <ArrowDownRight className="h-4 w-4 text-[#A86D18]" />
+                  <ArrowDownRight className="h-4 w-4 text-[#F3D58D]" />
                 </a>
               </div>
             </div>
 
             <div className="relative flex justify-center lg:col-span-6">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-1/2 left-1/2 h-[330px] w-[330px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#D4A847]/22 bg-[radial-gradient(circle,rgba(212,168,71,0.18)_0%,rgba(6,13,26,0)_70%)] sm:h-[460px] sm:w-[460px]"
+              />
               <Image
                 src="/images/hero-platter.webp"
                 alt="Signature hammered brass platter of Doobak artisan Persian pistachio baklava"
                 width={1100}
                 height={939}
                 priority
-                className="h-auto w-full max-w-[560px] drop-shadow-[0_28px_42px_rgba(30,23,18,0.22)]"
+                className="relative z-10 h-auto w-full max-w-[560px] drop-shadow-[0_28px_46px_rgba(0,0,0,0.72)]"
               />
             </div>
           </div>
 
-          <div className="mt-20 grid gap-10 border-t border-[#DFD2BE] pt-14 lg:grid-cols-12">
+          <div className="mt-20 grid gap-10 border-t border-[#D4A847]/22 pt-14 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <p className="text-xs font-semibold tracking-[0.22em] text-[#4B6B3C] uppercase">
+              <p className="text-xs font-semibold tracking-[0.22em] text-[#7FB069] uppercase">
                 Tasting Architecture
               </p>
-              <h2 className="font-display mt-3 text-4xl leading-tight font-medium text-[#1E1712]">
+              <h2 className="font-display mt-3 text-4xl leading-tight font-medium text-[#F6F0E4]">
                 Crisp phyllo, warm ghee, and emerald pistachios in quiet balance.
               </h2>
             </div>
@@ -166,15 +181,15 @@ export function HeroShowcase() {
               {HERO_TASTING_NOTES.map((note) => (
                 <div
                   key={note.index}
-                  className="border-t border-[#DFD2BE] pt-4"
+                  className="border-t border-[#D4A847]/22 pt-4"
                 >
-                  <span className="font-display text-lg font-semibold text-[#A86D18]">
+                  <span className="font-display text-lg font-semibold text-[#E8C46D]">
                     {note.index}
                   </span>
-                  <h3 className="mt-1 text-base font-semibold text-[#1E1712]">
+                  <h3 className="mt-1 text-base font-semibold text-[#F6F0E4]">
                     {note.title}
                   </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#4A3B30]">
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#C7C0B3]">
                     {note.body}
                   </p>
                 </div>
@@ -190,30 +205,45 @@ export function HeroShowcase() {
     <section
       ref={heroRef}
       id="hero"
-      className="paper-grain relative min-h-[215vh] bg-[#FBF6EE] lg:min-h-[225vh]"
+      className="navy-grain relative min-h-[215vh] bg-[#060D1A] lg:min-h-[225vh]"
     >
       {/* Sticky full-viewport stage housing the scrubbed baklava platter */}
       <div className="sticky top-0 flex h-[100svh] w-full items-center overflow-x-clip pt-[74px]">
-        {/* Ambient radial sunlight wash */}
+        {/* Ambient royal sapphire depth & warm golden candlelight wash */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_68%_42%,rgba(229,181,92,0.16),transparent_62%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_68%_45%,rgba(212,168,71,0.22)_0%,rgba(22,52,102,0.28)_38%,transparent_72%),radial-gradient(ellipse_at_18%_22%,rgba(22,56,112,0.34)_0%,transparent_58%)]"
         />
 
         {/* Subtle editorial watermark gliding gently in opposite direction */}
         <motion.div
           aria-hidden="true"
           style={{ x: watermarkX }}
-          className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 select-none whitespace-nowrap text-center font-display text-[19vw] leading-none font-semibold tracking-[-0.04em] text-[#1E1712]/[0.032]"
+          className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 select-none whitespace-nowrap text-center font-display text-[19vw] leading-none font-semibold tracking-[-0.04em] text-[#D4A847]/[0.055]"
         >
           DOOBAK · 1994
+        </motion.div>
+
+        {/* Concentric gilded medallion rings tracking behind the platter */}
+        <motion.div
+          aria-hidden="true"
+          style={{
+            x: platterX,
+            y: platterY,
+            scale: platterScale,
+          }}
+          className="pointer-events-none absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 will-change-transform"
+        >
+          <div className="relative flex h-[min(86vw,380px)] w-[min(86vw,380px)] items-center justify-center rounded-full border border-[#D4A847]/22 bg-[radial-gradient(circle,rgba(212,168,71,0.16)_0%,rgba(6,13,26,0)_68%)] sm:h-[min(64vw,520px)] sm:w-[min(64vw,520px)] lg:h-[min(49vw,700px)] lg:w-[min(49vw,700px)]">
+            <div className="h-[88%] w-[88%] rounded-full border border-dashed border-[#F3D58D]/16" />
+          </div>
         </motion.div>
 
         {/* Grounded platter shadow */}
         <motion.div
           aria-hidden="true"
           style={{ x: shadowX, y: platterY, scaleX: shadowScaleX }}
-          className="pointer-events-none absolute left-1/2 top-1/2 z-10 h-20 w-[min(70vw,300px)] -translate-x-1/2 translate-y-[105px] rounded-full bg-[#1E1712]/22 blur-2xl sm:w-[min(52vw,420px)] lg:translate-y-[185px] lg:w-[min(38vw,540px)]"
+          className="pointer-events-none absolute left-1/2 top-1/2 z-10 h-20 w-[min(70vw,300px)] -translate-x-1/2 translate-y-[105px] rounded-full bg-[#02050C]/78 blur-2xl sm:w-[min(52vw,420px)] lg:translate-y-[185px] lg:w-[min(38vw,540px)]"
         />
 
         {/* SIGNATURE ANIMATION 1: Oversized Sliding & Rotating Baklava Platter */}
@@ -234,7 +264,7 @@ export function HeroShowcase() {
               height={939}
               priority
               sizes="(max-width: 640px) 78vw, (max-width: 1024px) 58vw, 45vw"
-              className="h-auto w-full select-none drop-shadow-[0_24px_38px_rgba(30,23,18,0.22)]"
+              className="h-auto w-full select-none drop-shadow-[0_28px_46px_rgba(0,0,0,0.72)]"
             />
           </div>
         </motion.div>
@@ -257,7 +287,7 @@ export function HeroShowcase() {
             height={689}
             loading="eager"
             sizes="(max-width: 1024px) 112px, 144px"
-            className="h-auto w-full select-none drop-shadow-[0_14px_20px_rgba(30,23,18,0.16)]"
+            className="h-auto w-full select-none drop-shadow-[0_14px_24px_rgba(0,0,0,0.6)]"
           />
         </motion.div>
 
@@ -273,16 +303,21 @@ export function HeroShowcase() {
             className="flex h-full flex-col justify-start pt-6 sm:pt-10 lg:justify-center lg:pt-0"
           >
             <div className="max-w-xl lg:max-w-[540px]">
-              <p className="text-[11px] font-semibold tracking-[0.26em] text-[#A86D18] uppercase sm:text-xs">
-                Artisan Persian Patisserie · Dubai · Since {BRAND_INFO.foundedYear}
-              </p>
+              <div className="flex items-center gap-3">
+                <span className="h-px w-8 bg-[#D4A847]/70" aria-hidden="true" />
+                <p className="text-[11px] font-semibold tracking-[0.26em] text-[#E8C46D] uppercase sm:text-xs">
+                  Artisan Persian Patisserie · Dubai · Since {BRAND_INFO.foundedYear}
+                </p>
+              </div>
 
-              <h1 className="font-display text-balance mt-3 text-[clamp(2.75rem,7.5vw,5.85rem)] leading-[0.93] font-medium tracking-[-0.025em] text-[#1E1712] sm:mt-4">
+              <h1 className="font-display text-balance mt-3 text-[clamp(2.75rem,7.5vw,5.85rem)] leading-[0.93] font-medium tracking-[-0.025em] text-[#F6F0E4] sm:mt-4">
                 Forty Layers of Golden{" "}
-                <span className="italic text-[#8C5A10]">Persian Craft.</span>
+                <span className="gold-text-glow italic text-[#F3D58D]">
+                  Persian Craft.
+                </span>
               </h1>
 
-              <p className="mt-4 max-w-md text-sm leading-relaxed text-[#4A3B30] sm:mt-5 sm:text-base lg:text-lg">
+              <p className="mt-4 max-w-md text-sm leading-relaxed text-[#C7C0B3] sm:mt-5 sm:text-base lg:text-lg">
                 Paper-thin phyllo brushed with clarified butter, packed with
                 emerald Iranian pistachios, and finished in saffron rosewater
                 syrup before dawn.
@@ -292,36 +327,36 @@ export function HeroShowcase() {
                 <a
                   id="hero-explore-collection-btn"
                   href="#collection"
-                  className="inline-flex items-center gap-2.5 rounded-full bg-[#1E1712] px-6 py-3 text-xs font-semibold tracking-[0.08em] text-[#FBF6EE] uppercase transition-all hover:bg-[#33261D] sm:px-7 sm:py-3.5 sm:text-sm"
+                  className="btn-gold-foil inline-flex items-center gap-2.5 rounded-full border border-[#F3D58D]/50 px-6 py-3 text-xs font-semibold tracking-[0.08em] text-[#060D1A] uppercase sm:px-7 sm:py-3.5 sm:text-sm"
                 >
                   <span>Explore Collection</span>
-                  <ArrowRight className="h-4 w-4 text-[#E5B55C]" />
+                  <ArrowRight className="h-4 w-4 text-[#060D1A]" />
                 </a>
                 <a
                   id="hero-watch-craft-btn"
                   href="#craft-assembly"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#C88A2E]/45 bg-[#F4EBDD]/90 px-5 py-3 text-xs font-semibold tracking-[0.06em] text-[#1E1712] uppercase backdrop-blur-xs transition-colors hover:border-[#A86D18] sm:px-6 sm:py-3.5 sm:text-sm"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#D4A847]/40 bg-[#101E38]/75 px-5 py-3 text-xs font-semibold tracking-[0.06em] text-[#F6F0E4] uppercase backdrop-blur-sm transition-colors hover:border-[#F3D58D] hover:bg-[#162849] sm:px-6 sm:py-3.5 sm:text-sm"
                 >
                   <span>Watch Craft Assemble</span>
-                  <ArrowDownRight className="h-4 w-4 text-[#A86D18]" />
+                  <ArrowDownRight className="h-4 w-4 text-[#F3D58D]" />
                 </a>
               </div>
 
-              <div className="mt-6 hidden items-center gap-6 border-t border-[#DFD2BE] pt-5 sm:flex">
+              <div className="mt-6 hidden items-center gap-6 border-t border-[#D4A847]/20 pt-5 sm:flex">
                 <div className="flex items-center gap-2">
-                  <div className="flex text-[#C88A2E]">
+                  <div className="flex text-[#F3D58D]">
                     <Star className="h-3.5 w-3.5 fill-current" />
                     <Star className="h-3.5 w-3.5 fill-current" />
                     <Star className="h-3.5 w-3.5 fill-current" />
                     <Star className="h-3.5 w-3.5 fill-current" />
                     <Star className="h-3.5 w-3.5 fill-current" />
                   </div>
-                  <span className="text-xs font-semibold text-[#1E1712]">
+                  <span className="text-xs font-semibold text-[#F6F0E4]">
                     {BRAND_INFO.rating} / 5 Guest Rating
                   </span>
                 </div>
-                <span className="h-3.5 w-px bg-[#DFD2BE]" />
-                <span className="text-xs font-medium text-[#7A6759]">
+                <span className="h-3.5 w-px bg-[#D4A847]/30" />
+                <span className="text-xs font-medium text-[#8F99AD]">
                   {BRAND_INFO.hoursNote} · {BRAND_INFO.hours}
                 </span>
               </div>
@@ -338,44 +373,46 @@ export function HeroShowcase() {
             className="pointer-events-none absolute inset-0 mx-auto flex max-w-7xl flex-col justify-start px-5 pt-6 sm:px-8 sm:pt-10 lg:items-end lg:justify-center lg:pt-0"
           >
             <div className="w-full max-w-xl lg:w-[50%] lg:pl-6">
-              <p className="text-[11px] font-semibold tracking-[0.26em] text-[#4B6B3C] uppercase sm:text-xs">
+              <p className="text-[11px] font-semibold tracking-[0.26em] text-[#7FB069] uppercase sm:text-xs">
                 Crafted in Small Batches · JVC Dubai
               </p>
 
-              <h2 className="font-display text-balance mt-3 text-[clamp(2.1rem,4.4vw,3.75rem)] leading-[1.0] font-medium tracking-[-0.02em] text-[#1E1712]">
+              <h2 className="font-display text-balance mt-3 text-[clamp(2.1rem,4.4vw,3.75rem)] leading-[1.0] font-medium tracking-[-0.02em] text-[#F6F0E4]">
                 Every fold balances{" "}
-                <span className="italic text-[#8C5A10]">shatter</span> and{" "}
-                <span className="italic text-[#4B6B3C]">silk.</span>
+                <span className="gold-text-glow italic text-[#F3D58D]">
+                  shatter
+                </span>{" "}
+                and <span className="italic text-[#7FB069]">silk.</span>
               </h2>
 
               <div className="mt-5 grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-5 lg:mt-7">
                 {HERO_TASTING_NOTES.map((note) => (
                   <div
                     key={note.index}
-                    className="border-t border-[#DFD2BE] pt-3"
+                    className="border-t border-[#D4A847]/22 pt-3"
                   >
                     <div className="flex items-baseline gap-2">
-                      <span className="font-display text-base font-semibold text-[#A86D18]">
+                      <span className="font-display text-base font-semibold text-[#E8C46D]">
                         {note.index}
                       </span>
-                      <h3 className="text-sm font-semibold text-[#1E1712]">
+                      <h3 className="text-sm font-semibold text-[#F6F0E4]">
                         {note.title}
                       </h3>
                     </div>
-                    <p className="mt-1 hidden text-xs leading-relaxed text-[#4A3B30] sm:block">
+                    <p className="mt-1 hidden text-xs leading-relaxed text-[#C7C0B3] sm:block">
                       {note.body}
                     </p>
                   </div>
                 ))}
               </div>
 
-              <div className="mt-5 hidden grid-cols-4 gap-3 border-t border-[#DFD2BE] pt-4 lg:grid">
+              <div className="mt-5 hidden grid-cols-4 gap-3 border-t border-[#D4A847]/22 pt-4 lg:grid">
                 {HERITAGE_METRICS.map((metric) => (
                   <div key={metric.label}>
-                    <div className="font-display text-xl font-semibold text-[#1E1712]">
+                    <div className="font-display text-xl font-semibold text-[#F3D58D]">
                       {metric.value}
                     </div>
-                    <div className="mt-0.5 text-[11px] leading-snug text-[#7A6759]">
+                    <div className="mt-0.5 text-[11px] leading-snug text-[#8F99AD]">
                       {metric.label}
                     </div>
                   </div>
@@ -389,10 +426,10 @@ export function HeroShowcase() {
         <motion.div
           style={{ opacity: cueOpacity }}
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-5 left-1/2 z-30 hidden -translate-x-1/2 items-center gap-2 text-[11px] font-medium tracking-[0.24em] text-[#7A6759] uppercase lg:flex"
+          className="pointer-events-none absolute bottom-5 left-1/2 z-30 hidden -translate-x-1/2 items-center gap-2 text-[11px] font-medium tracking-[0.24em] text-[#8F99AD] uppercase lg:flex"
         >
           <span>Scroll to glide platter</span>
-          <span className="inline-block h-3.5 w-px bg-[#C88A2E]" />
+          <span className="inline-block h-3.5 w-px bg-[#D4A847]" />
         </motion.div>
       </div>
     </section>

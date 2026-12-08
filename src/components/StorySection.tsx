@@ -35,46 +35,54 @@ export function StorySection() {
   return (
     <section
       id="story"
-      className="relative bg-[#1B1410] py-20 text-[#FBF6EE] lg:py-28"
+      className="relative bg-[#040914] py-20 text-[#F6F0E4] lg:py-28"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="gold-hairline absolute top-0 inset-x-0" aria-hidden="true" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(20,46,92,0.42),transparent_62%)]"
+      />
+
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         {/* Top Story Split */}
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <p className="text-xs font-semibold tracking-[0.26em] text-[#E5B55C] uppercase">
+            <p className="text-xs font-semibold tracking-[0.26em] text-[#F3D58D] uppercase">
               Heritage & Hospitality · Since {BRAND_INFO.foundedYear}
             </p>
-            <h2 className="font-display text-balance mt-4 text-[clamp(2.4rem,4.6vw,4rem)] leading-[1.0] font-medium tracking-[-0.02em] text-[#FBF6EE]">
+            <h2 className="font-display text-balance mt-4 text-[clamp(2.4rem,4.6vw,4rem)] leading-[1.0] font-medium tracking-[-0.02em] text-[#F6F0E4]">
               Bringing the Authentic Taste of{" "}
-              <span className="italic text-[#E5B55C]">Persia to Dubai.</span>
+              <span className="gold-text-glow italic text-[#F3D58D]">
+                Persia to Dubai.
+              </span>
             </h2>
-            <p className="mt-6 text-base leading-relaxed text-[#E3D7C6]">
+            <p className="mt-6 text-base leading-relaxed text-[#C7C0B3]">
               For over two decades, Doobak has been dedicated to crafting
               authentic Persian baklava from pure ingredients and time-honored
               recipes. After earning the trust of thousands of families across
               Iran, our Dubai atelier brings warm cardamom tea, fresh Kunafa,
               and freshly baked diamond pastries together under one roof.
             </p>
-            <p className="mt-4 text-sm leading-relaxed text-[#B9A795]">
+            <p className="mt-4 text-sm leading-relaxed text-[#8F99AD]">
               Every tray is cut by hand, brushed with clarified butter, and
               resting at the exact balance where flaky crust gives way to dense,
               fragrant emerald pistachios.
             </p>
 
-            <div className="mt-8 flex flex-wrap gap-8 border-t border-[#FBF6EE]/14 pt-6">
+            <div className="mt-8 flex flex-wrap gap-8 border-t border-[#D4A847]/20 pt-6">
               <div>
-                <div className="font-display text-3xl font-medium text-[#E5B55C]">
+                <div className="font-display text-3xl font-medium text-[#F3D58D]">
                   20+ Years
                 </div>
-                <div className="mt-1 text-xs text-[#B9A795]">
+                <div className="mt-1 text-xs text-[#8F99AD]">
                   Persian Craftsmanship
                 </div>
               </div>
               <div>
-                <div className="font-display text-3xl font-medium text-[#E5B55C]">
+                <div className="font-display text-3xl font-medium text-[#F3D58D]">
                   08:00 – 01:30
                 </div>
-                <div className="mt-1 text-xs text-[#B9A795]">
+                <div className="mt-1 text-xs text-[#8F99AD]">
                   Fresh Café & Takeaway Daily
                 </div>
               </div>
@@ -83,7 +91,7 @@ export function StorySection() {
 
           <div
             ref={storyImageRef}
-            className="relative overflow-hidden rounded-3xl border border-[#FBF6EE]/12 bg-[#261D17] lg:col-span-6"
+            className="relative overflow-hidden rounded-3xl border border-[#D4A847]/30 bg-[#0B162B] shadow-[0_24px_56px_rgba(0,0,0,0.7)] lg:col-span-6"
           >
             <motion.div
               style={prefersReducedMotion ? undefined : { y: imageParallax }}
@@ -102,7 +110,7 @@ export function StorySection() {
         </div>
 
         {/* 4 Numbered Craft Pillars */}
-        <div className="mt-20 grid gap-6 border-t border-[#FBF6EE]/14 pt-14 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-20 grid gap-6 border-t border-[#D4A847]/20 pt-14 sm:grid-cols-2 lg:grid-cols-4">
           {STORY_PILLARS.map((pillar, idx) => (
             <motion.div
               key={pillar.number}
@@ -110,15 +118,15 @@ export function StorySection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.45, delay: idx * 0.06 }}
-              className="border-t border-[#E5B55C]/35 pt-5"
+              className="border-t border-[#D4A847]/40 pt-5"
             >
-              <span className="font-display text-2xl font-medium text-[#E5B55C]">
+              <span className="font-display text-2xl font-medium text-[#F3D58D]">
                 {pillar.number}
               </span>
-              <h3 className="mt-2 text-base font-semibold text-[#FBF6EE]">
+              <h3 className="mt-2 text-base font-semibold text-[#F6F0E4]">
                 {pillar.title}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#B9A795]">
+              <p className="mt-2 text-sm leading-relaxed text-[#8F99AD]">
                 {pillar.description}
               </p>
             </motion.div>
@@ -126,21 +134,21 @@ export function StorySection() {
         </div>
 
         {/* Accessible Frequently Asked Questions */}
-        <div className="mt-24 grid gap-10 border-t border-[#FBF6EE]/14 pt-16 lg:grid-cols-12">
+        <div className="mt-24 grid gap-10 border-t border-[#D4A847]/20 pt-16 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <p className="text-xs font-semibold tracking-[0.24em] text-[#E5B55C] uppercase">
+            <p className="text-xs font-semibold tracking-[0.24em] text-[#F3D58D] uppercase">
               Guest Guide
             </p>
-            <h3 className="font-display mt-3 text-3xl leading-tight font-medium text-[#FBF6EE] sm:text-4xl">
+            <h3 className="font-display mt-3 text-3xl leading-tight font-medium text-[#F6F0E4] sm:text-4xl">
               Frequently Asked Questions
             </h3>
-            <p className="mt-3 text-sm leading-relaxed text-[#B9A795]">
+            <p className="mt-3 text-sm leading-relaxed text-[#8F99AD]">
               Freshness storage, daily Dubai boutique hours, Kunafa service, and
               corporate gifting concierge details.
             </p>
           </div>
 
-          <div className="divide-y divide-[#FBF6EE]/14 lg:col-span-8">
+          <div className="divide-y divide-[#D4A847]/16 lg:col-span-8">
             {FAQ_ITEMS.map((faq, idx) => {
               const isOpen = openFaqIdx === idx;
               return (
@@ -152,11 +160,11 @@ export function StorySection() {
                     onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
                     className="flex w-full items-center justify-between gap-4 text-left focus:outline-none"
                   >
-                    <span className="font-display text-xl font-medium text-[#FBF6EE] sm:text-2xl">
+                    <span className="font-display text-xl font-medium text-[#F6F0E4] sm:text-2xl">
                       {faq.question}
                     </span>
                     <ChevronDown
-                      className={`h-5 w-5 shrink-0 text-[#E5B55C] transition-transform duration-300 ${
+                      className={`h-5 w-5 shrink-0 text-[#F3D58D] transition-transform duration-300 ${
                         isOpen ? "rotate-180" : ""
                       }`}
                     />
@@ -175,7 +183,7 @@ export function StorySection() {
                         transition={{ duration: 0.25 }}
                         className="overflow-hidden"
                       >
-                        <p className="pt-3 pr-8 text-sm leading-relaxed text-[#C9B9A6]">
+                        <p className="pt-3 pr-8 text-sm leading-relaxed text-[#C7C0B3]">
                           {faq.answer}
                         </p>
                       </motion.div>

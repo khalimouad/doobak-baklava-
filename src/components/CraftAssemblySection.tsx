@@ -123,17 +123,26 @@ export function CraftAssemblySection() {
     return (
       <section
         id="craft-assembly"
-        className="border-y border-[#DFD2BE] bg-[#F4EBDD] py-20 lg:py-28"
+        className="navy-grain relative bg-[#0B162B] py-20 lg:py-28"
       >
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="gold-hairline absolute top-0 inset-x-0" aria-hidden="true" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_52%,rgba(212,168,71,0.12)_0%,rgba(19,44,86,0.34)_44%,transparent_76%)]"
+        />
+
+        <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-[0.24em] text-[#4B6B3C] uppercase">
+            <p className="text-xs font-semibold tracking-[0.24em] text-[#7FB069] uppercase">
               Exploded to Assembled · Craft Anatomy
             </p>
-            <h2 className="font-display text-balance mt-3 text-4xl font-medium tracking-[-0.02em] text-[#1E1712] sm:text-5xl">
-              Four Elements. One Golden Moment.
+            <h2 className="font-display text-balance mt-3 text-4xl font-medium tracking-[-0.02em] text-[#F6F0E4] sm:text-5xl">
+              Four Elements.{" "}
+              <span className="gold-text-glow italic text-[#F3D58D]">
+                One Golden Moment.
+              </span>
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#4A3B30]">
+            <p className="mt-4 text-base leading-relaxed text-[#C7C0B3]">
               Every signature Doobak piece brings together hand-stretched
               phyllo, emerald Iranian pistachios, saffron-rose honey, and
               traditional Persian presentation.
@@ -145,23 +154,23 @@ export function CraftAssemblySection() {
               {CRAFT_LAYERS.map((layer) => (
                 <div
                   key={layer.id}
-                  className="rounded-2xl border border-[#DFD2BE] bg-[#FBF6EE] p-6"
+                  className="navy-gold-card rounded-2xl p-6"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-display text-xl font-semibold text-[#A86D18]">
+                    <span className="font-display text-xl font-semibold text-[#F3D58D]">
                       {layer.number}
                     </span>
-                    <span className="text-[11px] font-semibold tracking-wider text-[#4B6B3C] uppercase">
+                    <span className="text-[11px] font-semibold tracking-wider text-[#7FB069] uppercase">
                       {layer.metric}
                     </span>
                   </div>
-                  <h3 className="font-display mt-3 text-2xl font-medium text-[#1E1712]">
+                  <h3 className="font-display mt-3 text-2xl font-medium text-[#F6F0E4]">
                     {layer.title}
                   </h3>
-                  <p className="mt-1 text-xs font-medium text-[#7A6759]">
+                  <p className="mt-1 text-xs font-medium text-[#8F99AD]">
                     {layer.subtitle}
                   </p>
-                  <p className="mt-3 text-sm leading-relaxed text-[#4A3B30]">
+                  <p className="mt-3 text-sm leading-relaxed text-[#C7C0B3]">
                     {layer.detail}
                   </p>
                 </div>
@@ -169,7 +178,7 @@ export function CraftAssemblySection() {
             </div>
 
             <div className="flex flex-col items-center justify-center lg:col-span-5">
-              <div className="relative flex w-full max-w-[380px] items-center justify-center rounded-full bg-[#EFE3D0] p-8">
+              <div className="relative flex w-full max-w-[380px] items-center justify-center rounded-full border border-[#D4A847]/35 bg-[radial-gradient(circle,rgba(243,213,141,0.22)_0%,rgba(16,30,56,0.92)_68%)] p-8 shadow-[0_24px_56px_rgba(0,0,0,0.68)]">
                 <Image
                   src="/images/plated-masterpiece.webp"
                   alt="Finished Doobak Persian baklava crown plated on hammered brass"
@@ -177,15 +186,17 @@ export function CraftAssemblySection() {
                   height={959}
                   loading="eager"
                   sizes="(max-width: 640px) 220px, (max-width: 1024px) 320px, 400px"
-                  className="h-auto w-full drop-shadow-[0_22px_30px_rgba(30,23,18,0.2)]"
+                  className="h-auto w-full drop-shadow-[0_28px_42px_rgba(0,0,0,0.72)]"
                 />
               </div>
-              <p className="mt-4 text-center text-xs font-medium tracking-[0.2em] text-[#7A6759] uppercase">
+              <p className="mt-4 text-center text-xs font-medium tracking-[0.2em] text-[#8F99AD] uppercase">
                 Final Plated Crown · Signature Tasting Presentation
               </p>
             </div>
           </div>
         </div>
+
+        <div className="gold-hairline absolute bottom-0 inset-x-0" aria-hidden="true" />
       </section>
     );
   }
@@ -194,18 +205,27 @@ export function CraftAssemblySection() {
     <section
       ref={assemblyRef}
       id="craft-assembly"
-      className="relative h-[300vh] border-y border-[#DFD2BE] bg-[#F4EBDD] md:h-[340vh]"
+      className="navy-grain relative h-[300vh] bg-[#0B162B] md:h-[340vh]"
     >
+      <div className="gold-hairline absolute top-0 inset-x-0" aria-hidden="true" />
+
       <div className="sticky top-0 flex h-[100svh] w-full flex-col justify-between overflow-x-clip pt-[86px] pb-6 sm:pb-8">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_52%,rgba(212,168,71,0.12)_0%,rgba(19,44,86,0.34)_44%,transparent_76%)]"
+        />
+
         {/* Top Editorial Header & Phase Bar */}
-        <div className="mx-auto flex w-full max-w-7xl flex-col gap-3 px-5 sm:px-8 lg:flex-row lg:items-end lg:justify-between">
+        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col gap-3 px-5 sm:px-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="text-[11px] font-semibold tracking-[0.25em] text-[#4B6B3C] uppercase sm:text-xs">
+            <p className="text-[11px] font-semibold tracking-[0.25em] text-[#7FB069] uppercase sm:text-xs">
               Exploded to Assembled · Craft Choreography
             </p>
-            <h2 className="font-display mt-1.5 text-[clamp(2rem,4vw,3.35rem)] leading-[1.02] font-medium tracking-[-0.02em] text-[#1E1712]">
+            <h2 className="font-display mt-1.5 text-[clamp(2rem,4vw,3.35rem)] leading-[1.02] font-medium tracking-[-0.02em] text-[#F6F0E4]">
               Four Elements.{" "}
-              <span className="italic text-[#8C5A10]">One Golden Bite.</span>
+              <span className="gold-text-glow italic text-[#F3D58D]">
+                One Golden Bite.
+              </span>
             </h2>
           </div>
 
@@ -218,10 +238,10 @@ export function CraftAssemblySection() {
               return (
                 <span
                   key={phase.label}
-                  className={`rounded-full border px-3 py-1 text-[11px] font-semibold tracking-wider uppercase transition-colors duration-300 ${
+                  className={`rounded-full border px-3 py-1 text-[11px] font-semibold tracking-wider uppercase transition-all duration-300 ${
                     isActive
-                      ? "border-[#1E1712] bg-[#1E1712] text-[#FBF6EE]"
-                      : "border-[#DFD2BE] bg-[#FBF6EE]/70 text-[#7A6759]"
+                      ? "border-[#F3D58D]/70 bg-gradient-to-r from-[#F3D58D] to-[#C89432] text-[#060D1A] shadow-[0_0_20px_rgba(212,168,71,0.32)]"
+                      : "border-[#D4A847]/22 bg-[#101E38]/80 text-[#9BA6BA]"
                   }`}
                 >
                   {phase.label}
@@ -232,53 +252,53 @@ export function CraftAssemblySection() {
         </div>
 
         {/* Center Choreography Canvas */}
-        <div className="relative mx-auto flex w-full max-w-7xl flex-1 items-center justify-center px-5 sm:px-8">
+        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-center justify-center px-5 sm:px-8">
           {/* Desktop Left Column Spec Callouts (01 & 02) */}
           <div className="pointer-events-none hidden w-[280px] flex-col gap-10 lg:flex xl:w-[310px]">
             <motion.div
               style={{ x: cardLeftX, y: cardTopY }}
-              className={`rounded-2xl border p-5 transition-colors duration-300 ${
+              className={`navy-gold-card rounded-2xl p-5 transition-all duration-300 ${
                 activePhase === 1
-                  ? "border-[#4B6B3C]/60 bg-[#FBF6EE] shadow-md"
-                  : "border-[#DFD2BE] bg-[#FBF6EE]/92"
+                  ? "!border-[#F3D58D]/65 !bg-[#152747] shadow-[0_0_32px_-6px_rgba(212,168,71,0.32)]"
+                  : ""
               }`}
             >
               <div className="flex items-center justify-between text-xs font-semibold">
-                <span className="font-display text-lg text-[#A86D18]">
+                <span className="font-display text-lg text-[#F3D58D]">
                   {CRAFT_LAYERS[1].number}
                 </span>
-                <span className="tracking-wider text-[#4B6B3C] uppercase">
+                <span className="tracking-wider text-[#7FB069] uppercase">
                   {CRAFT_LAYERS[1].metric}
                 </span>
               </div>
-              <h3 className="font-display mt-2 text-2xl font-medium text-[#1E1712]">
+              <h3 className="font-display mt-2 text-2xl font-medium text-[#F6F0E4]">
                 {CRAFT_LAYERS[1].title}
               </h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#4A3B30]">
+              <p className="mt-1.5 text-xs leading-relaxed text-[#C7C0B3]">
                 {CRAFT_LAYERS[1].detail}
               </p>
             </motion.div>
 
             <motion.div
               style={{ x: cardLeftX, y: cardBottomY }}
-              className={`rounded-2xl border p-5 transition-colors duration-300 ${
+              className={`navy-gold-card rounded-2xl p-5 transition-all duration-300 ${
                 activePhase === 0
-                  ? "border-[#C88A2E]/70 bg-[#FBF6EE] shadow-md"
-                  : "border-[#DFD2BE] bg-[#FBF6EE]/92"
+                  ? "!border-[#F3D58D]/65 !bg-[#152747] shadow-[0_0_32px_-6px_rgba(212,168,71,0.32)]"
+                  : ""
               }`}
             >
               <div className="flex items-center justify-between text-xs font-semibold">
-                <span className="font-display text-lg text-[#A86D18]">
+                <span className="font-display text-lg text-[#F3D58D]">
                   {CRAFT_LAYERS[0].number}
                 </span>
-                <span className="tracking-wider text-[#4B6B3C] uppercase">
+                <span className="tracking-wider text-[#7FB069] uppercase">
                   {CRAFT_LAYERS[0].metric}
                 </span>
               </div>
-              <h3 className="font-display mt-2 text-2xl font-medium text-[#1E1712]">
+              <h3 className="font-display mt-2 text-2xl font-medium text-[#F6F0E4]">
                 {CRAFT_LAYERS[0].title}
               </h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#4A3B30]">
+              <p className="mt-1.5 text-xs leading-relaxed text-[#C7C0B3]">
                 {CRAFT_LAYERS[0].detail}
               </p>
             </motion.div>
@@ -290,13 +310,15 @@ export function CraftAssemblySection() {
             <motion.div
               aria-hidden="true"
               style={{ opacity: haloOpacity, scale: haloScale }}
-              className="pointer-events-none absolute h-[250px] w-[250px] rounded-full border border-[#C88A2E]/35 bg-[radial-gradient(circle,rgba(229,181,92,0.28)_0%,rgba(251,246,238,0)_72%)] sm:h-[340px] sm:w-[340px] lg:h-[400px] lg:w-[400px]"
-            />
+              className="pointer-events-none absolute flex h-[270px] w-[270px] items-center justify-center rounded-full border border-[#F3D58D]/40 bg-[radial-gradient(circle,rgba(243,213,141,0.30)_0%,rgba(212,168,71,0.10)_45%,rgba(11,22,43,0)_74%)] sm:h-[360px] sm:w-[360px] lg:h-[420px] lg:w-[420px]"
+            >
+              <div className="h-[112%] w-[112%] shrink-0 rounded-full border border-dashed border-[#D4A847]/22" />
+            </motion.div>
 
             {/* Grounded shadow */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-6 h-12 w-56 rounded-full bg-[#1E1712]/16 blur-2xl sm:w-72"
+              className="pointer-events-none absolute bottom-6 h-12 w-56 rounded-full bg-[#02060E]/70 blur-2xl sm:w-72"
             />
 
             {/* LAYER 1: Forty-Sheet Crisp Phyllo Lattice & Brass Rim Base */}
@@ -314,7 +336,7 @@ export function CraftAssemblySection() {
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
                 aria-label="Layered golden phyllo pastry sheets and hammered brass rim"
-                className="h-auto w-full drop-shadow-[0_18px_22px_rgba(30,23,18,0.16)]"
+                className="h-auto w-full drop-shadow-[0_18px_28px_rgba(0,0,0,0.65)]"
               >
                 <defs>
                   <linearGradient
@@ -326,7 +348,7 @@ export function CraftAssemblySection() {
                     gradientUnits="userSpaceOnUse"
                   >
                     <stop offset="0%" stopColor="#8F6B36" />
-                    <stop offset="50%" stopColor="#D4AF6A" />
+                    <stop offset="50%" stopColor="#E6C374" />
                     <stop offset="100%" stopColor="#6B4C22" />
                   </linearGradient>
                   <linearGradient
@@ -337,7 +359,7 @@ export function CraftAssemblySection() {
                     y2="110"
                     gradientUnits="userSpaceOnUse"
                   >
-                    <stop offset="0%" stopColor="#F5D799" />
+                    <stop offset="0%" stopColor="#F8DFA6" />
                     <stop offset="50%" stopColor="#DFAD55" />
                     <stop offset="100%" stopColor="#B87A24" />
                   </linearGradient>
@@ -406,7 +428,7 @@ export function CraftAssemblySection() {
                 height={689}
                 loading="eager"
                 sizes="(max-width: 640px) 135px, (max-width: 1024px) 175px, 205px"
-                className="h-auto w-full select-none drop-shadow-[0_14px_20px_rgba(30,23,18,0.18)]"
+                className="h-auto w-full select-none drop-shadow-[0_16px_26px_rgba(0,0,0,0.62)]"
               />
             </motion.div>
 
@@ -428,7 +450,7 @@ export function CraftAssemblySection() {
                 height={716}
                 loading="eager"
                 sizes="(max-width: 640px) 195px, (max-width: 1024px) 265px, 305px"
-                className="h-auto w-full select-none drop-shadow-[0_22px_28px_rgba(30,23,18,0.22)]"
+                className="h-auto w-full select-none drop-shadow-[0_24px_34px_rgba(0,0,0,0.68)]"
               />
             </motion.div>
 
@@ -448,7 +470,7 @@ export function CraftAssemblySection() {
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
                 aria-label="Translucent golden saffron and rosewater honey drizzle"
-                className="h-auto w-full drop-shadow-[0_12px_18px_rgba(168,109,24,0.26)]"
+                className="h-auto w-full drop-shadow-[0_12px_22px_rgba(243,213,141,0.42)]"
               >
                 <defs>
                   <linearGradient
@@ -459,9 +481,9 @@ export function CraftAssemblySection() {
                     y2="160"
                     gradientUnits="userSpaceOnUse"
                   >
-                    <stop offset="0%" stopColor="#FFE59A" stopOpacity="0.92" />
-                    <stop offset="50%" stopColor="#D99326" stopOpacity="0.88" />
-                    <stop offset="100%" stopColor="#A6640E" stopOpacity="0.92" />
+                    <stop offset="0%" stopColor="#FFE59A" stopOpacity="0.95" />
+                    <stop offset="50%" stopColor="#E6B24E" stopOpacity="0.92" />
+                    <stop offset="100%" stopColor="#B87616" stopOpacity="0.95" />
                   </linearGradient>
                 </defs>
                 <path
@@ -473,22 +495,22 @@ export function CraftAssemblySection() {
                 <path
                   d="M42 38C84 14 144 72 188 40"
                   stroke="#FFF7D6"
-                  strokeOpacity="0.7"
+                  strokeOpacity="0.78"
                   strokeWidth="3.2"
                   strokeLinecap="round"
                 />
-                <circle cx="218" cy="134" r="7" fill="#D99326" fillOpacity="0.92" />
+                <circle cx="218" cy="134" r="7" fill="#E6B24E" fillOpacity="0.95" />
                 <circle cx="215.5" cy="131.5" r="2.2" fill="#FFF6CF" />
-                <circle cx="148" cy="154" r="5" fill="#C88A2E" fillOpacity="0.9" />
+                <circle cx="148" cy="154" r="5" fill="#D4A847" fillOpacity="0.92" />
                 <path
                   d="M118 62C127 57 136 64 145 59"
-                  stroke="#B8292F"
+                  stroke="#C93B41"
                   strokeWidth="2.2"
                   strokeLinecap="round"
                 />
                 <path
                   d="M194 92C202 86 211 89 217 83"
-                  stroke="#B8292F"
+                  stroke="#C93B41"
                   strokeWidth="2"
                   strokeLinecap="round"
                 />
@@ -511,7 +533,7 @@ export function CraftAssemblySection() {
                 height={959}
                 loading="eager"
                 sizes="(max-width: 640px) 250px, (max-width: 1024px) 340px, 400px"
-                className="h-auto w-full select-none drop-shadow-[0_26px_36px_rgba(30,23,18,0.24)]"
+                className="h-auto w-full select-none drop-shadow-[0_28px_42px_rgba(0,0,0,0.72)]"
               />
             </motion.div>
           </div>
@@ -520,56 +542,52 @@ export function CraftAssemblySection() {
           <div className="pointer-events-none hidden w-[280px] flex-col gap-10 lg:flex xl:w-[310px]">
             <motion.div
               style={{ x: cardRightX, y: cardTopY }}
-              className={`rounded-2xl border p-5 transition-colors duration-300 ${
+              className={`navy-gold-card rounded-2xl p-5 transition-all duration-300 ${
                 activePhase === 2
-                  ? "border-[#C88A2E]/70 bg-[#FBF6EE] shadow-md"
-                  : "border-[#DFD2BE] bg-[#FBF6EE]/92"
+                  ? "!border-[#F3D58D]/65 !bg-[#152747] shadow-[0_0_32px_-6px_rgba(212,168,71,0.32)]"
+                  : ""
               }`}
             >
               <div className="flex items-center justify-between text-xs font-semibold">
-                <span className="font-display text-lg text-[#A86D18]">
+                <span className="font-display text-lg text-[#F3D58D]">
                   {CRAFT_LAYERS[2].number}
                 </span>
-                <span className="tracking-wider text-[#4B6B3C] uppercase">
+                <span className="tracking-wider text-[#7FB069] uppercase">
                   {CRAFT_LAYERS[2].metric}
                 </span>
               </div>
-              <h3 className="font-display mt-2 text-2xl font-medium text-[#1E1712]">
+              <h3 className="font-display mt-2 text-2xl font-medium text-[#F6F0E4]">
                 {CRAFT_LAYERS[2].title}
               </h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#4A3B30]">
+              <p className="mt-1.5 text-xs leading-relaxed text-[#C7C0B3]">
                 {CRAFT_LAYERS[2].detail}
               </p>
             </motion.div>
 
             <motion.div
               style={{ x: cardRightX, y: cardBottomY }}
-              className={`rounded-2xl border p-5 transition-colors duration-300 ${
+              className={`navy-gold-card rounded-2xl p-5 transition-all duration-300 ${
                 activePhase === 3
-                  ? "border-[#1E1712] bg-[#1E1712] text-[#FBF6EE] shadow-md"
-                  : "border-[#DFD2BE] bg-[#FBF6EE]/92 text-[#1E1712]"
+                  ? "!border-[#F3D58D]/75 !bg-[linear-gradient(155deg,#1C3159_0%,#0E1D38_100%)] shadow-[0_0_36px_-6px_rgba(243,213,141,0.38)]"
+                  : ""
               }`}
             >
               <div className="flex items-center justify-between text-xs font-semibold">
-                <span className="font-display text-lg text-[#E5B55C]">
+                <span className="font-display text-lg text-[#F3D58D]">
                   {CRAFT_LAYERS[3].number}
                 </span>
                 <span
                   className={`tracking-wider uppercase ${
-                    activePhase === 3 ? "text-[#E5B55C]" : "text-[#4B6B3C]"
+                    activePhase === 3 ? "text-[#F3D58D]" : "text-[#7FB069]"
                   }`}
                 >
                   {CRAFT_LAYERS[3].metric}
                 </span>
               </div>
-              <h3 className="font-display mt-2 text-2xl font-medium">
+              <h3 className="font-display mt-2 text-2xl font-medium text-[#F6F0E4]">
                 {CRAFT_LAYERS[3].title}
               </h3>
-              <p
-                className={`mt-1.5 text-xs leading-relaxed ${
-                  activePhase === 3 ? "text-[#EFE3D0]" : "text-[#4A3B30]"
-                }`}
-              >
+              <p className="mt-1.5 text-xs leading-relaxed text-[#C7C0B3]">
                 {CRAFT_LAYERS[3].detail}
               </p>
             </motion.div>
@@ -577,35 +595,37 @@ export function CraftAssemblySection() {
         </div>
 
         {/* Mobile/Tablet Active Layer Narrative Strip + Bottom Scrubber */}
-        <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
-          <div className="mb-4 rounded-xl border border-[#DFD2BE] bg-[#FBF6EE]/92 px-4 py-3 lg:hidden">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8">
+          <div className="mb-4 rounded-xl border border-[#D4A847]/25 bg-[#101E38]/92 px-4 py-3 lg:hidden">
             <div className="flex items-baseline justify-between gap-3">
-              <span className="font-display text-lg font-medium text-[#1E1712]">
+              <span className="font-display text-lg font-medium text-[#F6F0E4]">
                 {CRAFT_LAYERS[activePhase].number} ·{" "}
                 {CRAFT_LAYERS[activePhase].title}
               </span>
-              <span className="text-[11px] font-semibold tracking-wider text-[#4B6B3C] uppercase">
+              <span className="text-[11px] font-semibold tracking-wider text-[#7FB069] uppercase">
                 {CRAFT_LAYERS[activePhase].metric}
               </span>
             </div>
-            <p className="mt-1 text-xs leading-relaxed text-[#4A3B30]">
+            <p className="mt-1 text-xs leading-relaxed text-[#C7C0B3]">
               {CRAFT_LAYERS[activePhase].detail}
             </p>
           </div>
 
           <div className="flex items-center gap-4">
-            <span className="text-[11px] font-medium tracking-[0.2em] text-[#7A6759] uppercase">
+            <span className="text-[11px] font-medium tracking-[0.2em] text-[#8F99AD] uppercase">
               Scroll to assemble / reverse
             </span>
-            <div className="h-[2px] flex-1 overflow-hidden rounded-full bg-[#DFD2BE]">
+            <div className="h-[2px] flex-1 overflow-hidden rounded-full bg-[#1B2D4E]">
               <motion.div
                 style={{ scaleX: smoothProgress, transformOrigin: "left" }}
-                className="h-full w-full bg-[#C88A2E]"
+                className="h-full w-full bg-gradient-to-r from-[#9E7322] via-[#F3D58D] to-[#D4A847] shadow-[0_0_12px_rgba(243,213,141,0.55)]"
               />
             </div>
           </div>
         </div>
       </div>
+
+      <div className="gold-hairline absolute bottom-0 inset-x-0" aria-hidden="true" />
     </section>
   );
 }

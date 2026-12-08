@@ -50,7 +50,7 @@ export default function RootLayout({
       lang="en"
       className={`${cormorant.variable} ${jakarta.variable} antialiased`}
     >
-      <body className="min-h-screen bg-[#FBF6EE] text-[#1E1712] selection:bg-[#C88A2E]/25">
+      <body className="min-h-screen bg-[#060D1A] text-[#F6F0E4] selection:bg-[#D4A847]/30 selection:text-[#F6F0E4]">
         <OrderProvider>
           <SmoothScrollProvider>{children}</SmoothScrollProvider>
         </OrderProvider>

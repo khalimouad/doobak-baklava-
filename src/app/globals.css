@@ -1,37 +1,36 @@
 @import "tailwindcss";
 
 :root {
-  --bg-linen: #fbf6ee;
-  --bg-parchment: #f4ebdd;
-  --bg-cream: #efe3d0;
-  --bg-espresso: #1b1410;
-  --bg-espresso-soft: #261d17;
-  --ink-primary: #1e1712;
-  --ink-secondary: #4a3b30;
-  --ink-muted: #7a6759;
-  --honey-gold: #c88a2e;
-  --honey-deep: #a86d18;
-  --honey-light: #e5b55c;
-  --pistachio-deep: #4b6b3c;
-  --pistachio-fresh: #759457;
-  --pistachio-wash: #e6ede0;
-  --border-warm: #dfd2be;
-  --border-dark: rgba(251, 246, 238, 0.14);
+  --bg-navy-deep: #060d1a;
+  --bg-navy-surface: #0b162b;
+  --bg-navy-card: #101e38;
+  --bg-navy-elevated: #162849;
+  --bg-navy-abyss: #040914;
+  --ink-ivory: #f6f0e4;
+  --ink-champagne: #c7c0b3;
+  --ink-muted: #8f99ad;
+  --gold-primary: #d4a847;
+  --gold-bright: #f3d58d;
+  --gold-deep: #9e7322;
+  --pistachio-emerald: #7fb069;
+  --pistachio-wash: rgba(127, 176, 105, 0.14);
+  --border-gold-subtle: rgba(212, 168, 71, 0.2);
+  --border-gold-strong: rgba(243, 213, 141, 0.46);
 }
 
 @theme inline {
-  --color-linen: var(--bg-linen);
-  --color-parchment: var(--bg-parchment);
-  --color-cream: var(--bg-cream);
-  --color-espresso: var(--bg-espresso);
-  --color-ink: var(--ink-primary);
-  --color-walnut: var(--ink-secondary);
-  --color-stone: var(--ink-muted);
-  --color-honey: var(--honey-gold);
-  --color-honey-deep: var(--honey-deep);
-  --color-honey-light: var(--honey-light);
-  --color-pistachio: var(--pistachio-deep);
-  --color-pistachio-fresh: var(--pistachio-fresh);
+  --color-navy-deep: var(--bg-navy-deep);
+  --color-navy-surface: var(--bg-navy-surface);
+  --color-navy-card: var(--bg-navy-card);
+  --color-navy-elevated: var(--bg-navy-elevated);
+  --color-navy-abyss: var(--bg-navy-abyss);
+  --color-ivory: var(--ink-ivory);
+  --color-champagne: var(--ink-champagne);
+  --color-slate-sand: var(--ink-muted);
+  --color-gold: var(--gold-primary);
+  --color-gold-bright: var(--gold-bright);
+  --color-gold-deep: var(--gold-deep);
+  --color-pistachio: var(--pistachio-emerald);
   --color-pistachio-wash: var(--pistachio-wash);
   --font-display: var(--font-cormorant), Georgia, serif;
   --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
@@ -39,14 +38,14 @@
 
 html {
   scroll-behavior: auto;
-  background-color: var(--bg-linen);
-  color: var(--ink-primary);
+  background-color: var(--bg-navy-deep);
+  color: var(--ink-ivory);
 }
 
 /* CRITICAL: Use overflow-x: clip rather than overflow-x: hidden so position: sticky stages work reliably */
 body {
-  background-color: var(--bg-linen);
-  color: var(--ink-primary);
+  background-color: var(--bg-navy-deep);
+  color: var(--ink-ivory);
   font-family: var(--font-sans);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
@@ -57,8 +56,90 @@ body {
   font-family: var(--font-display);
 }
 
-.paper-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+.navy-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+}
+
+.gold-hairline {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(212, 168, 71, 0.35) 18%,
+    rgba(243, 213, 141, 0.75) 50%,
+    rgba(212, 168, 71, 0.35) 82%,
+    transparent 100%
+  );
+}
+
+.btn-gold-foil {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f6dc97 0%, #d9a74a 48%, #b58326 100%);
+  color: #060d1a;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 249, 230, 0.65),
+    0 10px 28px -8px rgba(212, 168, 71, 0.45);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
+}
+
+.btn-gold-foil::after {
+  content: "";
+  position: absolute;
+  inset: -40% auto -40% -40%;
+  width: 45%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 250, 232, 0.55) 50%,
+    transparent 100%
+  );
+  transform: translateX(-130%) skewX(-18deg);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-gold-foil:hover {
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 252, 238, 0.8),
+    0 14px 34px -8px rgba(243, 213, 141, 0.58);
+}
+
+.btn-gold-foil:hover::after {
+  transform: translateX(360%) skewX(-18deg);
+}
+
+.navy-gold-card {
+  background: linear-gradient(
+    160deg,
+    rgba(19, 35, 65, 0.88) 0%,
+    rgba(9, 19, 38, 0.95) 100%
+  );
+  border: 1px solid rgba(212, 168, 71, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(243, 213, 141, 0.12),
+    0 16px 38px -20px rgba(0, 0, 0, 0.72);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
+}
+
+.navy-gold-card:hover {
+  border-color: rgba(243, 213, 141, 0.46);
+  box-shadow:
+    inset 0 1px 0 rgba(243, 213, 141, 0.24),
+    0 22px 48px -18px rgba(0, 0, 0, 0.8),
+    0 0 28px -8px rgba(212, 168, 71, 0.24);
+}
+
+.gold-text-glow {
+  text-shadow: 0 0 28px rgba(212, 168, 71, 0.28);
 }
 
 .text-balance {
@@ -66,8 +147,8 @@ body {
 }
 
 ::selection {
-  background-color: rgba(200, 138, 46, 0.22);
-  color: var(--ink-primary);
+  background-color: rgba(212, 168, 71, 0.28);
+  color: var(--ink-ivory);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -61,18 +61,20 @@ export function CollectionSection() {
   return (
     <section
       id="collection"
-      className="paper-grain relative bg-[#FBF6EE] py-20 lg:py-28"
+      className="navy-grain relative bg-[#060D1A] py-20 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* Section Heading & Category Filter */}
-        <div className="flex flex-col justify-between gap-8 border-b border-[#DFD2BE] pb-8 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-8 border-b border-[#D4A847]/20 pb-8 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-[0.25em] text-[#A86D18] uppercase">
+            <p className="text-xs font-semibold tracking-[0.25em] text-[#E8C46D] uppercase">
               Signature Collection · Handcrafted Daily
             </p>
-            <h2 className="font-display text-balance mt-3 text-[clamp(2.3rem,4.5vw,3.9rem)] leading-[1.0] font-medium tracking-[-0.02em] text-[#1E1712]">
+            <h2 className="font-display text-balance mt-3 text-[clamp(2.3rem,4.5vw,3.9rem)] leading-[1.0] font-medium tracking-[-0.02em] text-[#F6F0E4]">
               Curated Baklava, Warm Kunafa &{" "}
-              <span className="italic text-[#4B6B3C]">Gift Boxes.</span>
+              <span className="gold-text-glow italic text-[#F3D58D]">
+                Gift Boxes.
+              </span>
             </h2>
           </div>
 
@@ -93,15 +95,15 @@ export function CollectionSection() {
                   onClick={() => setSelectedCategory(category)}
                   className={`relative rounded-full px-5 py-2.5 text-xs font-semibold tracking-[0.12em] uppercase transition-colors ${
                     isSelected
-                      ? "text-[#FBF6EE]"
-                      : "border border-[#DFD2BE] bg-[#F4EBDD]/70 text-[#4A3B30] hover:border-[#C88A2E]"
+                      ? "text-[#060D1A]"
+                      : "border border-[#D4A847]/24 bg-[#0D1A31]/85 text-[#C7C0B3] hover:border-[#F3D58D]/60 hover:text-[#F6F0E4]"
                   }`}
                 >
                   {isSelected && (
                     <motion.span
                       layoutId="menu-filter-pill"
                       transition={{ type: "spring", stiffness: 360, damping: 32 }}
-                      className="absolute inset-0 rounded-full bg-[#1E1712]"
+                      className="absolute inset-0 rounded-full bg-gradient-to-r from-[#F3D58D] via-[#D9A74A] to-[#C28D2E] shadow-[0_6px_22px_rgba(212,168,71,0.35)]"
                     />
                   )}
                   <span className="relative z-10">{category}</span>
@@ -126,10 +128,10 @@ export function CollectionSection() {
                   duration: 0.45,
                   delay: Math.min(idx * 0.05, 0.2),
                 }}
-                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#DFD2BE] bg-[#F4EBDD]/55 transition-colors hover:border-[#C88A2E]/65 hover:bg-[#F4EBDD]"
+                className="navy-gold-card group flex flex-col justify-between overflow-hidden rounded-2xl"
               >
                 <div>
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EFE3D0]">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#091428]">
                     <Image
                       src={item.image}
                       alt={item.name}
@@ -138,8 +140,8 @@ export function CollectionSection() {
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                     />
-                    <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#1E1712]/35 to-transparent" />
-                    <span className="absolute top-4 left-4 rounded-full bg-[#FBF6EE]/92 px-3 py-1 text-[10px] font-semibold tracking-[0.16em] text-[#1E1712] uppercase backdrop-blur-xs">
+                    <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0A1529]/80 via-[#0A1529]/20 to-transparent" />
+                    <span className="absolute top-4 left-4 rounded-full border border-[#D4A847]/40 bg-[#060D1A]/84 px-3 py-1 text-[10px] font-semibold tracking-[0.16em] text-[#F3D58D] uppercase backdrop-blur-sm">
                       {item.badge}
                     </span>
                   </div>
@@ -147,32 +149,32 @@ export function CollectionSection() {
                   <div className="p-6">
                     <div className="flex items-start justify-between gap-4">
                       <div>
-                        <span className="text-[11px] font-semibold tracking-[0.18em] text-[#4B6B3C] uppercase">
+                        <span className="text-[11px] font-semibold tracking-[0.18em] text-[#7FB069] uppercase">
                           {item.category}
                         </span>
-                        <h3 className="font-display mt-1 text-2xl leading-tight font-medium text-[#1E1712]">
+                        <h3 className="font-display mt-1 text-2xl leading-tight font-medium text-[#F6F0E4]">
                           {item.name}
                         </h3>
                       </div>
                       <div className="text-right">
-                        <span className="font-display text-xl font-semibold text-[#A86D18] whitespace-nowrap">
+                        <span className="font-display text-xl font-semibold text-[#F3D58D] whitespace-nowrap">
                           {item.priceLabel}
                         </span>
-                        <p className="text-[11px] text-[#7A6759]">
+                        <p className="text-[11px] text-[#8F99AD]">
                           {item.unitNote}
                         </p>
                       </div>
                     </div>
 
-                    <p className="mt-3.5 text-sm leading-relaxed text-[#4A3B30]">
+                    <p className="mt-3.5 text-sm leading-relaxed text-[#C7C0B3]">
                       {item.description}
                     </p>
 
-                    <div className="mt-5 flex flex-wrap gap-2 border-t border-[#DFD2BE] pt-4">
+                    <div className="mt-5 flex flex-wrap gap-2 border-t border-[#D4A847]/16 pt-4">
                       {item.tastingNotes.map((note) => (
                         <span
                           key={note}
-                          className="rounded-md bg-[#EFE3D0]/85 px-2.5 py-1 text-[11px] font-medium text-[#4A3B30]"
+                          className="rounded-md border border-[#D4A847]/16 bg-[#071122]/85 px-2.5 py-1 text-[11px] font-medium text-[#C7C0B3]"
                         >
                           {note}
                         </span>
@@ -188,8 +190,8 @@ export function CollectionSection() {
                     onClick={() => handleAdd(item)}
                     className={`flex w-full items-center justify-center gap-2 rounded-full border py-3 text-xs font-semibold tracking-[0.14em] uppercase transition-all ${
                       added
-                        ? "border-[#4B6B3C] bg-[#4B6B3C] text-[#FBF6EE]"
-                        : "border-[#1E1712]/25 bg-[#FBF6EE] text-[#1E1712] hover:border-[#1E1712] hover:bg-[#1E1712] hover:text-[#FBF6EE]"
+                        ? "border-[#7FB069] bg-[#2C5230] text-[#F6F0E4] shadow-[0_0_18px_rgba(127,176,105,0.28)]"
+                        : "border-[#D4A847]/40 bg-[#0B172C] text-[#F3D58D] hover:border-[#F3D58D] hover:bg-[#D4A847] hover:text-[#060D1A]"
                     }`}
                   >
                     {added ? (
@@ -214,9 +216,9 @@ export function CollectionSection() {
         <div
           ref={giftBandRef}
           id="gift-boxes"
-          className="mt-24 grid items-center gap-12 rounded-3xl border border-[#DFD2BE] bg-[#EFE3D0]/70 p-6 sm:p-10 lg:grid-cols-12 lg:p-14"
+          className="mt-24 grid items-center gap-12 rounded-3xl border border-[#D4A847]/28 bg-[linear-gradient(145deg,#10203E_0%,#091326_100%)] p-6 shadow-[0_28px_70px_-24px_rgba(0,0,0,0.78)] sm:p-10 lg:grid-cols-12 lg:p-14"
         >
-          <div className="relative overflow-hidden rounded-2xl bg-[#F4EBDD] lg:col-span-6">
+          <div className="relative overflow-hidden rounded-2xl bg-[#071122] ring-1 ring-[#D4A847]/32 shadow-[0_20px_48px_rgba(0,0,0,0.65)] lg:col-span-6">
             <motion.div
               style={prefersReducedMotion ? undefined : { y: giftImageY }}
               className="relative aspect-[3/2] w-full scale-[1.06]"
@@ -233,17 +235,19 @@ export function CollectionSection() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.22em] text-[#A86D18] uppercase">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.22em] text-[#F3D58D] uppercase">
               <Gift className="h-3.5 w-3.5" />
               <span>Bespoke Gifting & Celebrations</span>
             </div>
 
-            <h3 className="font-display text-balance mt-3 text-3xl leading-[1.05] font-medium text-[#1E1712] sm:text-4xl lg:text-[2.75rem]">
+            <h3 className="font-display text-balance mt-3 text-3xl leading-[1.05] font-medium text-[#F6F0E4] sm:text-4xl lg:text-[2.75rem]">
               Gift Boxes Designed Like{" "}
-              <span className="italic text-[#8C5A10]">Heirloom Jewelry.</span>
+              <span className="gold-text-glow italic text-[#F3D58D]">
+                Heirloom Jewelry.
+              </span>
             </h3>
 
-            <p className="mt-4 text-sm leading-relaxed text-[#4A3B30] sm:text-base">
+            <p className="mt-4 text-sm leading-relaxed text-[#C7C0B3] sm:text-base">
               Whether marking Eid, welcoming wedding guests, or expressing
               corporate appreciation in Dubai, each Doobak box is hand-packed
               the morning of dispatch so every diamond arrives crisp.
@@ -257,17 +261,17 @@ export function CollectionSection() {
                   style={
                     prefersReducedMotion ? undefined : { x: cardOffsets[idx] }
                   }
-                  className="rounded-xl border border-[#DFD2BE] bg-[#FBF6EE] px-5 py-4"
+                  className="rounded-xl border border-[#D4A847]/20 bg-[#081326]/92 px-5 py-4"
                 >
                   <div className="flex items-baseline gap-3">
-                    <span className="font-display text-lg font-semibold text-[#A86D18]">
+                    <span className="font-display text-lg font-semibold text-[#F3D58D]">
                       {highlight.step}
                     </span>
-                    <h4 className="text-sm font-semibold text-[#1E1712]">
+                    <h4 className="text-sm font-semibold text-[#F6F0E4]">
                       {highlight.title}
                     </h4>
                   </div>
-                  <p className="mt-1 pl-7 text-xs leading-relaxed text-[#4A3B30]">
+                  <p className="mt-1 pl-7 text-xs leading-relaxed text-[#C7C0B3]">
                     {highlight.detail}
                   </p>
                 </motion.div>
@@ -287,14 +291,14 @@ export function CollectionSection() {
                     setIsOpen(true);
                   }
                 }}
-                className="inline-flex items-center gap-2 rounded-full bg-[#1E1712] px-6 py-3.5 text-xs font-semibold tracking-[0.12em] text-[#FBF6EE] uppercase transition-colors hover:bg-[#31241B]"
+                className="btn-gold-foil inline-flex items-center gap-2 rounded-full border border-[#F3D58D]/50 px-6 py-3.5 text-xs font-semibold tracking-[0.12em] text-[#060D1A] uppercase"
               >
-                <Sparkles className="h-3.5 w-3.5 text-[#E5B55C]" />
+                <Sparkles className="h-3.5 w-3.5 text-[#060D1A]" />
                 <span>Request Luxury Box Quote</span>
               </button>
               <a
                 href="#visit"
-                className="text-xs font-semibold tracking-[0.14em] text-[#A86D18] uppercase underline-offset-4 hover:underline"
+                className="text-xs font-semibold tracking-[0.14em] text-[#F3D58D] uppercase underline-offset-4 hover:underline"
               >
                 Corporate & Wedding Inquiry →
               </a>
